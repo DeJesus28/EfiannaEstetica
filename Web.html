@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Efianna Sandoval - Dermocosmiatra, Bioquímica y Cosmetóloga. Tratamientos personalizados para el cuidado de tu piel. La salud es belleza.">
+    <meta name="keywords" content="dermocosmiatra, bioquímica, cosmetóloga, estética, tratamientos faciales, microneedling, dermaplaning">
+    <title>Efianna Sandoval - Dermocosmiatra y Bioquímica | La Salud es Belleza</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --color-primary: #FFFFFF;
+            --color-secondary: #F5F5F5;
+            --color-accent-pink: #FFB6C1;
+            --color-accent-lavender: #E6E6FA;
+            --color-accent-aqua: #B0E0E6;
+            --color-text-dark: #2C2C2C;
+            --color-text-light: #666666;
+            --color-cta-green: #25D366;
+            --color-cta-green-hover: #128C7E;
+        }
+        
+        body {
+            font-family: 'Lora', serif;
+            line-height: 1.7;
+            color: var(--color-text-dark);
+            background-color: var(--color-secondary);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8F8FF 100%);
+            padding: 60px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(230, 230, 250, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 182, 193, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .profile-image {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 30px;
+            border: 8px solid white;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            display: block;
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            color: var(--color-text-dark);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.3em;
+            color: var(--color-text-light);
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+        }
+        
+        .slogan {
+            font-size: 1.5em;
+            color: var(--color-accent-pink);
+            font-style: italic;
+            font-weight: 500;
+            margin-top: 20px;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 80px 20px;
+            background-color: var(--color-primary);
+            margin: 40px auto;
+            max-width: 1200px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+        
+        section:nth-child(even) {
+            background: linear-gradient(135deg, #FAFAFA 0%, #FFFFFF 100%);
+        }
+        
+        .section-title {
+            font-size: 2.5em;
+            color: var(--color-text-dark);
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-accent-pink), var(--color-accent-lavender));
+            border-radius: 2px;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .about-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+        
+        .about-text {
+            font-size: 1.15em;
+            color: var(--color-text-light);
+            line-height: 1.8;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+        }
+        
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--color-accent-pink), var(--color-accent-lavender), var(--color-accent-aqua));
+        }
+        
+        .service-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .service-content {
+            padding: 30px;
+        }
+        
+        .service-title {
+            font-size: 1.5em;
+            color: var(--color-text-dark);
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+        
+        .service-description {
+            font-size: 1em;
+            color: var(--color-text-light);
+            line-height: 1.7;
+        }
+        
+        /* Persuasive Section */
+        .persuasive-section {
+            background: linear-gradient(135deg, #F8F8FF 0%, #FFF5F7 100%);
+            padding: 80px 40px;
+        }
+        
+        .persuasive-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .persuasive-content h3 {
+            font-size: 2em;
+            color: var(--color-text-dark);
+            margin: 40px 0 20px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .persuasive-content p {
+            font-size: 1.15em;
+            color: var(--color-text-light);
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+        
+        .persuasive-content strong {
+            color: var(--color-accent-pink);
+            font-weight: 600;
+        }
+        
+        .persuasive-list {
+            list-style: none;
+            padding: 0;
+            margin: 30px 0;
+        }
+        
+        .persuasive-list li {
+            padding: 15px 0 15px 40px;
+            position: relative;
+            font-size: 1.1em;
+            color: var(--color-text-light);
+        }
+        
+        .persuasive-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--color-accent-aqua);
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        
+        /* Testimonials Section */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .testimonial-card {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8F8FF 100%);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            position: relative;
+            border-left: 5px solid var(--color-accent-lavender);
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 4em;
+            color: var(--color-accent-pink);
+            opacity: 0.3;
+            font-family: Georgia, serif;
+        }
+        
+        .testimonial-text {
+            font-size: 1.1em;
+            color: var(--color-text-light);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--color-text-dark);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, #E6E6FA 0%, #FFB6C1 100%);
+            padding: 100px 40px;
+            text-align: center;
+        }
+        
+        .contact-content h2 {
+            font-size: 2.8em;
+            color: white;
+            margin-bottom: 25px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-content p {
+            font-size: 1.3em;
+            color: white;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 20px 50px;
+            background-color: var(--color-cta-green);
+            color: white;
+            font-size: 1.3em;
+            text-decoration: none;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button::before {
+            content: '💬';
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--color-cta-green-hover);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(37, 211, 102, 0.4);
+        }
+        
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 60px auto 0;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--color-text-dark);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1em;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #E0E0E0;
+            border-radius: 10px;
+            font-family: 'Lora', serif;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-accent-lavender);
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .submit-button {
+            background: linear-gradient(135deg, var(--color-accent-lavender), var(--color-accent-pink));
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .submit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(230, 230, 250, 0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--color-text-dark);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        footer p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1em;
+        }
+        
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 70px;
+            height: 70px;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--color-cta-green);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 35px;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.5);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        
+        .whatsapp-float:hover {
+            background-color: var(--color-cta-green-hover);
+            transform: scale(1.1);
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 10px 30px rgba(37, 211, 102, 0.5);
+            }
+            50% {
+                box-shadow: 0 10px 40px rgba(37, 211, 102, 0.8);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2em;
+            }
+            
+            .subtitle {
+                font-size: 1.1em;
+            }
+            
+            .slogan {
+                font-size: 1.2em;
+            }
+            
+            .profile-image {
+                width: 220px;
+                height: 220px;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .about-image {
+                height: 350px;
+            }
+            
+            .section-title {
+                font-size: 2em;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            section {
+                padding: 60px 20px;
+                margin: 20px 10px;
+            }
+            
+            .persuasive-content h3 {
+                font-size: 1.6em;
+            }
+            
+            .contact-content h2 {
+                font-size: 2em;
+            }
+            
+            .contact-content p {
+                font-size: 1.1em;
+            }
+            
+            .cta-button {
+                padding: 18px 40px;
+                font-size: 1.1em;
+            }
+            
+            .whatsapp-float {
+                width: 60px;
+                height: 60px;
+                font-size: 30px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header {
+                padding: 40px 15px 60px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .profile-image {
+                width: 180px;
+                height: 180px;
+            }
+            
+            section {
+                padding: 40px 15px;
+            }
+            
+            .contact-form {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <img src="https://page.gensparksite.com/v1/base64_upload/f0ad2a4183119bc8df98dca31fd1646a" alt="Efianna Sandoval - Dermocosmiatra" class="profile-image">
+            <h1>Efianna Sandoval</h1>
+            <p class="subtitle">Dermocosmiatra • Bioquímica • Cosmetóloga • Esteticista</p>
+            <p class="slogan">La salud es belleza</p>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="sobre-mi">
+        <div class="container">
+            <h2 class="section-title">Sobre Mí</h2>
+            <div class="about-content">
+                <img src="https://www.shutterstock.com/image-photo/cosmetologist-white-coat-examining-mature-600nw-2647127353.jpg" alt="Profesional en clínica estética" class="about-image">
+                <div class="about-text">
+                    <p>Con años de experiencia en el cuidado de la piel y una sólida formación como Dermocosmiatra, Bioquímica y Cosmetóloga, mi pasión es ayudarte a descubrir y resaltar tu belleza natural de la manera más saludable posible.</p>
+                    
+                    <p>Cada tratamiento que ofrezco está cuidadosamente personalizado según las necesidades únicas de tu piel. Creo firmemente que <strong>la salud es belleza</strong>, y por eso combino mi conocimiento científico con las técnicas más avanzadas en estética para brindarte resultados visibles y duraderos.</p>
+                    
+                    <p>Mi compromiso es ofrecerte una experiencia profesional, cálida y de confianza, donde tu bienestar es siempre la prioridad. Te invito a conocer más sobre mis servicios y comenzar juntos el camino hacia una piel más saludable y radiante.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Persuasive Section -->
+    <section class="persuasive-section">
+        <div class="container">
+            <div class="persuasive-content">
+                <h2 class="section-title">Transforma tu Belleza con Tratamientos Personalizados</h2>
+                
+                <p>En el mundo de la estética, la salud y la belleza van de la mano. Con años de experiencia y formación profesional, te invito a descubrir un enfoque único y personalizado en el cuidado de tu piel.</p>
+                
+                <p><strong>La salud es belleza</strong>, y eso es exactamente lo que busco proporcionarte. Cada tratamiento está diseñado para realzar tu belleza natural, sin comprometer tu bienestar.</p>
+                
+                <h3>Servicios Especializados para una Belleza Saludable</h3>
+                
+                <p>Ofrezco una gama de servicios avanzados que combinan ciencia y estética, asegurando resultados visibles y duraderos:</p>
+                
+                <ul class="persuasive-list">
+                    <li>Limpieza Facial Profunda - Purificación y renovación de la piel</li>
+                    <li>Dermaplaning - Exfoliación suave para una piel radiante</li>
+                    <li>Microneedling Facial y Capilar - Estimulación del colágeno natural</li>
+                    <li>Estética Regenerativa - Rejuvenecimiento desde el interior</li>
+                    <li>Fototerapia - Tecnología LED para múltiples beneficios</li>
+                    <li>Peeling - Renovación profunda de la piel</li>
+                </ul>
+                
+                <p>Cada uno de estos servicios está respaldado por mi experiencia científica, combinando lo mejor de la tecnología estética con la ciencia dermatológica para ofrecerte un tratamiento eficaz y seguro.</p>
+                
+                <h3>Tratamientos Personalizados para Ti</h3>
+                
+                <p>Cada piel es diferente. Por eso, adapto cada tratamiento según tus necesidades específicas. Ya sea que busques rejuvenecer tu rostro o mejorar la salud de tu piel, cada sesión está diseñada exclusivamente para ti.</p>
+                
+                <h3>Tu Bienestar es Mi Prioridad</h3>
+                
+                <p>Tu bienestar y confianza son esenciales en cada paso del proceso. Desde el primer contacto hasta la finalización del tratamiento, me comprometo a brindarte una experiencia única que combina profesionalismo, tecnología avanzada y atención al detalle.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios">
+        <div class="container">
+            <h2 class="section-title">Mis Servicios</h2>
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <img src="https://www.sanctuarysalondayspa.com/wp-content/uploads/2019/08/customized-facial.jpg" alt="Limpieza Facial Profunda" class="service-image">
+                    <div class="service-content">
+                        <h3 class="service-title">Limpieza Facial Profunda</h3>
+                        <p class="service-description">Una limpieza profunda que elimina impurezas, destapa los poros y revitaliza tu piel, dejándola fresca, luminosa y saludable. Ideal para todo tipo de piel.</p>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <img src="https://hips.hearstapps.com/hmg-prod/images/cutting-scars-woman-during-treatment-with-royalty-free-image-527863691-1552493543.jpg" alt="Dermaplaning" class="service-image">
+                    <div class="service-content">
+                        <h3 class="service-title">Dermaplaning</h3>
+                        <p class="service-description">Exfoliación suave y efectiva que elimina células muertas y vello facial, revelando una piel más suave, luminosa y receptiva a los tratamientos posteriores.</p>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <img src="https://navacenter.com/wp-content/uploads/2025/09/Transform-Your-Skin-with-Microneedling-in-Montvale.webp" alt="Microneedling Facial y Capilar" class="service-image">
+                    <div class="service-content">
+                        <h3 class="service-title">Microneedling Facial y Capilar</h3>
+                        <p class="service-description">Tratamiento innovador que estimula la producción natural de colágeno, mejorando la textura de la piel, reduciendo cicatrices y promoviendo el crecimiento capilar saludable.</p>
+                    </div>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="service-card">
+                    <img src="https://clinicasmedfyr.es/wp-content/uploads/2023/03/clinicas-medfyr-especialidades-medicina-estetica-1170x658.jpg" alt="Estética Regenerativa" class="service-image">
+                    <div class="service-content">
+                        <h3 class="service-title">Estética Regenerativa</h3>
+                        <p class="service-description">Tratamientos avanzados que promueven la regeneración celular desde el interior, restaurando la juventud y vitalidad de tu piel de forma natural y duradera.</p>
+                    </div>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="service-card">
+                    <img src="https://media.post.rvohealth.io/wp-content/uploads/sites/3/2020/03/GettyImages-1168140758_thumb-732x549.jpg" alt="Fototerapia" class="service-image">
+                    <div class="service-content">
+                        <h3 class="service-title">Fototerapia</h3>
+                        <p class="service-description">Terapia con luz LED que combate el acné, reduce la inflamación, estimula el colágeno y mejora la textura de la piel de manera no invasiva y efectiva.</p>
+                    </div>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="service-card">
+                    <img src="https://www.olivaclinic.com/wp-content/uploads/2021/01/Chemical-Peel.jpg" alt="Peeling" class="service-image">
+                    <div class="service-content">
+                        <h3 class="service-title">Peeling</h3>
+                        <p class="service-description">Renovación profunda de la piel mediante la eliminación controlada de capas superficiales, revelando una piel más joven, uniforme y radiante.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonios">
+        <div class="container">
+            <h2 class="section-title">Lo Que Dicen Mis Clientes</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Los tratamientos de Efianna han transformado completamente mi piel. Su profesionalismo y dedicación son excepcionales. Recomiendo sus servicios al 100%.</p>
+                    <p class="testimonial-author">— María González</p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Después de probar varios tratamientos, finalmente encontré a la profesional indicada. Efianna personaliza cada sesión según mis necesidades y los resultados son increíbles.</p>
+                    <p class="testimonial-author">— Laura Martínez</p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">La atención es cálida, profesional y los resultados hablan por sí solos. Mi piel nunca se ha visto mejor. Gracias Efianna por tu dedicación y conocimiento.</p>
+                    <p class="testimonial-author">— Sofía Rodríguez</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="contact-content">
+            <h1>¿Lista para Transformar tu Piel?</h1>
+
+              Agenda tu cita hoy y comienza el camino hacia una piel más saludable y hermosa. 
+            ¡Estoy lista para ayudarte a resaltar tu mejor versión!
+            <a href="https://wa.me/1127327642" target="_blank" class="cta-button">Agenda tu Cita por WhatsApp</a>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Efianna Sandoval - Dermocosmiatra, Bioquímica y Cosmetóloga</p>
+        <p style="margin-top: 10px; font-size: 0.9em;">La Salud es Belleza</p>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/1127327642" target="_blank" class="whatsapp-float" title="Contáctame por WhatsApp">
+        <span style="font-size: 35px;">💬</span>
+    </a>
+
+</body>
+</html>
